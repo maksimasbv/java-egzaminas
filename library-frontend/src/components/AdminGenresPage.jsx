@@ -3,8 +3,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 
 const GenreListAdmin = () => {
-  // Hook'as sukonfigūruotas resursui "admin/genres"
-  // Iš jo gaunam metodus: getAll (GET), remove (DELETE), loading (kraunasi indikatorius)
   const { getAll, remove, loading } = useApiResource("admin/genres");
 
   // State kintamasis žanrų sąrašui saugoti
@@ -14,11 +12,11 @@ const GenreListAdmin = () => {
   useEffect(() => {
     (async () => {
       try {
-        const list = await getAll(); // kviečiam hook'o metodą
-        console.log("Pilnas API response:", list); // atspausdinam visą atsakymą
+        const list = await getAll();
+        console.log("Pilnas API response:", list);
         console.log("Ištrauktas žanrų sąrašas:", list?.genreResponseDTOList);
 
-        // API atsakymas turi wrapperį su genreResponseDTOList
+        // API ats su wrapper
         setGenres(list?.genreResponseDTOList || []);
       } catch (err) {
         console.error("Nepavyko gauti žanrų:", err);
@@ -30,9 +28,9 @@ const GenreListAdmin = () => {
   // Ištrynimo logika
   const handleDelete = async (id) => {
     if (!window.confirm("Ar tikrai nori ištrinti šį žanrą?")) return;
-    const success = await remove(id); // kviečiam hook'o remove metodą
+    const success = await remove(id);
     if (success) {
-      // Jei pavyko – atnaujinam state lokaliai
+      // atnaujinam state lokaliai
       setGenres((prev) => prev.filter((g) => g.genreId !== id));
       console.log("Ištrintas žanras ID:", id);
     } else {
@@ -45,7 +43,7 @@ const GenreListAdmin = () => {
   if (loading)
     return <p className="mt-10 text-center text-white">Kraunami žanrai...</p>;
 
-  // UI dalis – lentelė su žanrais
+
   return (
     <div className="min-h-screen bg-gray-900 p-6 text-white">
       <h1 className="mb-6 text-2xl font-bold">🏷️ Žanrų sąrašas</h1>
@@ -79,7 +77,7 @@ const GenreListAdmin = () => {
                 <td className="space-x-2 p-3 text-center">
                   {/* Edit mygtukas */}
                   <Link
-                    to={`/admin/genres/edit/${g.genreId}`}
+                    to={`/admin/genres/${g.genreId}`}
                     className="rounded-md bg-blue-500 px-3 py-1 text-white transition hover:bg-blue-600"
                   >
                     Edit

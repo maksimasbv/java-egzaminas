@@ -20,6 +20,7 @@ import BookDetailsPage from "@/pages/BookDetailsPage";
 import AdminReservationsPage from "@/pages/ReservationAdminPage";
 import { EditBookForm } from "@/pages/EditBookForm";
 import MyReservationsPage from "./UserReservationsPage";
+import { EditGenreForm } from "@/pages/EditGenreForm";
 
 export const RoutePaths = () => {
   return (
@@ -36,6 +37,7 @@ export const RoutePaths = () => {
             <Route path="/admin/users" element={<UserManagementPage />} />
             <Route path="/admin/genres" element={<GenreListAdmin />} />
             <Route path="/admin/genres/add" element={<GenreForm />} />
+            <Route path="/admin/genres/:genreId" element={<EditGenreForm/>} />
             <Route path="/admin/users/list" element={<UserList />} />
             <Route path="/admin/books" element={<BookListAdmin />} />
             <Route path="/reviews/:bookId" element={<ReviewForm />} />

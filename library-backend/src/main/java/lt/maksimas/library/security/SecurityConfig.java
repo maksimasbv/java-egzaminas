@@ -75,41 +75,31 @@ public class SecurityConfig {
                         .authenticationEntryPoint(new BearerTokenAuthenticationEntryPoint())
                         .accessDeniedHandler(new BearerTokenAccessDeniedHandler()))
                 .authorizeHttpRequests(authorize -> authorize
-                                .requestMatchers(HttpMethod.POST, "/api/admin/books").permitAll()
-                                .requestMatchers(HttpMethod.GET, "/api/admin/books/list").permitAll()
-                                .requestMatchers(HttpMethod.DELETE, "/api/admin/books/{bookId}").permitAll()
-                                .requestMatchers(HttpMethod.PUT, "/api/admin/books/{bookId}").hasAuthority("SCOPE_ROLE_ADMIN")
-                                .requestMatchers(HttpMethod.GET, "/api/admin/users").permitAll()
-                                .requestMatchers(HttpMethod.POST, "/api/admin/genres").permitAll()
-                                .requestMatchers(HttpMethod.GET, "/api/admin/genres").permitAll()
-                                .requestMatchers(HttpMethod.POST, "/api/user/reviews").permitAll()
-                                .requestMatchers(HttpMethod.DELETE, "/api/admin/users/{userId}").hasAuthority("SCOPE_ROLE_ADMIN")
-                                .requestMatchers(HttpMethod.POST, "/api/auth/**").permitAll()
-                                .requestMatchers(HttpMethod.POST, "/api/auth/token").permitAll()
-                                .requestMatchers(HttpMethod.GET, "/api/**").permitAll()
-                                .requestMatchers(HttpMethod.POST, "/api/**").permitAll()
-                                .requestMatchers(HttpMethod.PUT, "/api/**").permitAll()
-                                .anyRequest().authenticated()
-                        //.oauth2ResourceServer(oauth2 -> oauth2.jwt());
+//                        .requestMatchers(HttpMethod.POST, "/api/admin/books").permitAll()
+//                        .requestMatchers(HttpMethod.GET, "/api/admin/books/list").permitAll()
+//                        .requestMatchers(HttpMethod.DELETE, "/api/admin/books/{bookId}").hasAuthority("SCOPE_ROLE_ADMIN")
+//                        .requestMatchers(HttpMethod.PUT, "/api/admin/books/{bookId}").hasAuthority("SCOPE_ROLE_ADMIN")
+//                        .requestMatchers(HttpMethod.GET, "/api/admin/users").permitAll()
+//                        .requestMatchers(HttpMethod.POST, "/api/admin/genres").permitAll()
+//                        .requestMatchers(HttpMethod.GET, "/api/admin/genres").permitAll()
+//                        .requestMatchers(HttpMethod.DELETE, "/api/admin/genres/{genreId}").hasAuthority("SCOPE_ROLE_ADMIN")
+//                        .requestMatchers(HttpMethod.POST, "/api/user/reviews").permitAll()
+//                        .requestMatchers(HttpMethod.DELETE, "/api/admin/users/{userId}").hasAuthority("SCOPE_ROLE_ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/auth/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/token").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/**").permitAll()
+//                        .requestMatchers(HttpMethod.POST, "/api/**").permitAll()
+//                        .requestMatchers(HttpMethod.PUT, "/api/**").permitAll()
+
+
+                        .requestMatchers(HttpMethod.POST, "/api/admin/**").hasAuthority("SCOPE_ROLE_ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/admin/**").hasAuthority("SCOPE_ROLE_ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/admin/**").hasAuthority("SCOPE_ROLE_ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/admin/**").hasAuthority("SCOPE_ROLE_ADMIN")
+                        .anyRequest().authenticated()
                 );
         return http.build();
     }
-//    @Bean
-//    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-//        return http
-//                .csrf(AbstractHttpConfigurer::disable)
-//                .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()))
-//                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-//                .exceptionHandling(exceptions -> exceptions
-//                        .authenticationEntryPoint(new BearerTokenAuthenticationEntryPoint())
-//                        .accessDeniedHandler(new BearerTokenAccessDeniedHandler()))
-//                .authorizeHttpRequests(authorize -> authorize
-//                        .requestMatchers(HttpMethod.POST, "/api/auth/**").permitAll()
-//                        .requestMatchers(HttpMethod.POST, "/api/auth/token").permitAll()
-//                        .requestMatchers(HttpMethod.GET, "/api/excursions").permitAll()
-//                        .anyRequest().authenticated())
-//                .build();
-//    }
 
 
     @Bean

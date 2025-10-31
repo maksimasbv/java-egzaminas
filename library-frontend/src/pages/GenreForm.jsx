@@ -14,6 +14,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router";
 
 export const GenreForm = () => {
   const form = useForm({
@@ -25,6 +26,7 @@ export const GenreForm = () => {
   });
 
   const [errorMessage, setErrorMessage] = useState(null);
+  const navigate = useNavigate();
 
   const handleSubmitGenre = async (data) => {
   try {
@@ -34,6 +36,7 @@ export const GenreForm = () => {
     if (success) {
       toast.success(message);
       form.reset();
+      navigate("/admin/genres"); 
     } else {
       setErrorMessage("Unknown error");
     }

@@ -1,7 +1,6 @@
 const HomePage = () => {
   return (
     <div className="flex min-h-screen flex-col bg-gray-50">
-      {/* Hero sekcija */}
       <section className="bg-gradient-to-r from-indigo-600 to-emerald-500 py-20 text-white">
         <div className="mx-auto max-w-4xl px-4 text-center">
           <h1 className="mb-4 text-4xl font-bold sm:text-5xl">
@@ -13,7 +12,6 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Turinys */}
       <main className="mx-auto max-w-6xl flex-grow px-4 py-12">
         <h2 className="mb-8 text-center text-2xl font-bold text-gray-800">
           Ką rasi pas mus?
@@ -40,7 +38,6 @@ const HomePage = () => {
         </div>
       </main>
 
-      {/* Footer */}
       <footer className="bg-gray-100 py-6 text-center text-sm text-gray-600">
         © {new Date().getFullYear()} Mano Biblioteka
       </footer>

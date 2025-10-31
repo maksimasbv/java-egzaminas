@@ -36,7 +36,7 @@ export const EditBookForm = () => {
       coverUrl: "",
       author: "",
       isbn: "",
-      publishedYear: "",
+      pages: "",
       genreId: "",
       description: "",
     },
@@ -55,7 +55,7 @@ export const EditBookForm = () => {
           coverUrl: book.coverUrl,
           author: book.author,
           isbn: book.isbn,
-          publishedYear: book.publishedYear,
+          pages: book.pages,
           genreId: String(book.genreId),
           description: book.description,
         });
@@ -77,7 +77,7 @@ export const EditBookForm = () => {
       const { message, success } = response.data;
       if (success) {
         toast.success(message || "Book updated successfully");
-        navigate("/books"); // pvz. grįžtam į knygų sąrašą
+        navigate("/admin/books"); 
       } else {
         setErrorMessage("Unknown error");
       }
@@ -148,10 +148,10 @@ export const EditBookForm = () => {
             )}
           />
           <FormField
-            name="publishedYear"
+            name="pages"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Year</FormLabel>
+                <FormLabel>Pages</FormLabel>
                 <FormControl>
                   <Input type="number" step="1" {...field} />
                 </FormControl>

@@ -3,19 +3,16 @@ import { useApiResource } from "@/hooks/useApiResource";
 import { useEffect, useState } from "react";
 import { NavLink, useParams } from "react-router";
 
-//------------------------------------------------------------------------------------
-//versija3
 const BookDetailsPage = () => {
   const { bookId } = useParams();
   const { account } = useAuth();
 
-  // Hook'ai resursams
+
   const { getAll: getBook } = useApiResource(`books/${bookId}`);
   const { getAll: getReviews } = useApiResource(`books/${bookId}/reviews`);
   const { create: createReservation, update: updateReservation } =
     useApiResource("user/reservations");
 
-  // State
   const [book, setBook] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [startDate, setStartDate] = useState("");

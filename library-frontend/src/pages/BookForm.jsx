@@ -32,7 +32,7 @@ export const BookForm = () => {
       coverUrl: "",
       author: "",
       isbn: "",
-      publishedYear: "",
+      pages: "",
       genreId: "",
       description: "",
     },
@@ -141,10 +141,10 @@ export const BookForm = () => {
             )}
           />
           <FormField
-            name="publishedYear"
+            name="pages"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Year</FormLabel>
+                <FormLabel>Pages</FormLabel>
                 <FormControl>
                   <Input type="number" step="1" {...field} />
                 </FormControl>
@@ -152,20 +152,6 @@ export const BookForm = () => {
               </FormItem>
             )}
           />
-          {/* <FormField
-            name="genre"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Genre</FormLabel>
-                <FormControl>
-                  <Input placeholder="Genre" {...field} />
-                </FormControl>
-                <FormMessage>
-                  {errorMessage}
-                </FormMessage>
-              </FormItem>
-            )}
-          /> */}
           <FormField
             name="genreId"
             render={({ field }) => (

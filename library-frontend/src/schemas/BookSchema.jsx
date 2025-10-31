@@ -39,15 +39,11 @@ export const bookSchema = z.object({
       message: "ISBN cannot be blank",
     }),
 
-  publishedYear: z.coerce
-    .number("Year must be a number")
-    .positive("Year must be a positive number"),
+  pages: z.coerce
+    .number("Pages amount must be a number")
+    .positive("Pages amoont must be a positive number"),
 
   genreId: z.string().min(1, "Genre is required"),
-  // .max(500, "Genre must be up to 500 characters.")
-  // .refine((val) => val.trim() !== "", {
-  //     message: "Genre cannot be blank",
-  // }),
 
   description: z
     .string()

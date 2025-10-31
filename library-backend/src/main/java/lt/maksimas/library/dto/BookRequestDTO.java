@@ -25,12 +25,10 @@ public record BookRequestDTO(
         @Size(max = 500, message = "ISBN must be up to 500 characters")
         String isbn,
 
-        @NotNull(message = "Published year is required")
-        @Positive(message = "Year must be positive number")
-        long publishedYear,
+        @NotNull(message = "Pages amount is required")
+        @Positive(message = "Pages amount must be positive number")
+        long pages,
 
-        //@NotNull(message = "Genre is required")
-        //@Size(max = 500, message = "Genre name must be up to 500 characters")
         long genreId,
 
         @NotNull(message = "Description is required")

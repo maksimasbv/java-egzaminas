@@ -10,7 +10,7 @@ public record BookResponseDTO(
         String coverUrl,
         String author,
         String isbn,
-        long publishedYear,
+        long pages,
         long genreId,
         String genreName,
         String description,

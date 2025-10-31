@@ -34,7 +34,7 @@ public class ReviewController extends BaseController {
     }
 
     @PostMapping("/user/reviews")
-    //@PreAuthorize("hasAuthority('SCOPE_ROLE_CLIENT')")
+    @PreAuthorize("hasAuthority('SCOPE_ROLE_CLIENT')")
     public ResponseEntity<?> addReview(@Valid @RequestBody ReviewRequestDTO reviewRequestDTO) {
         long bookId = reviewRequestDTO.bookId();
         User user = userService.findUserById(reviewRequestDTO.userId()).orElseThrow(() -> new UsernameNotFoundException("User not found."));

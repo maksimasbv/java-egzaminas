@@ -51,7 +51,7 @@ public class BookService {
         book.setCoverUrl(dto.coverUrl());
         book.setAuthor(dto.author());
         book.setIsbn(dto.isbn());
-        book.setPublishedYear(dto.publishedYear());
+        book.setPages(dto.pages());
         book.setDescription(dto.description());
 
         Genre genre = genreRepository.findById(dto.genreId())

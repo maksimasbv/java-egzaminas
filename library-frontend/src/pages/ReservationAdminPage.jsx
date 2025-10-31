@@ -2,32 +2,28 @@ import { api } from "@/utils/api";
 import { useEffect, useState } from "react";
 
 const AdminReservationsPage = () => {
-  // State kintamieji
-  const [reservations, setReservations] = useState([]); // čia saugom rezervacijų sąrašą
-  const [loading, setLoading] = useState(true); // indikatorius, ar dar kraunasi
+  const [reservations, setReservations] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  // Funkcija gauti rezervacijas iš backend'o
   const fetchReservations = async () => {
     try {
-      const res = await api.get("/admin/reservations"); // siunčiam GET užklausą
+      const res = await api.get("/admin/reservations"); 
       console.log("Pilnas API response:", res);
       console.log("Ištrauktos rezervacijos:", res.data?.data);
 
-      setReservations(res.data?.data || []); // įdedam į state
+      setReservations(res.data?.data || []);
     } catch (err) {
       console.error("Nepavyko užkrauti rezervacijų:", err);
       setReservations([]);
     } finally {
-      setLoading(false); // visada išjungiame loading
+      setLoading(false);
     }
   };
 
-  // Užkraunam rezervacijas kai komponentas užsikrauna
   useEffect(() => {
     fetchReservations();
   }, []);
 
-  // Funkcija pakeisti rezervacijos statusą
   const updateStatus = async (reservationId, status) => {
     try {
       await api.put(
@@ -37,20 +33,19 @@ const AdminReservationsPage = () => {
         `Rezervacijos ${reservationId} statusas pakeistas į: ${status}`
       );
 
-      await fetchReservations(); // perkraunam sąrašą po pakeitimo
+      await fetchReservations();
     } catch (err) {
       console.error("Nepavyko pakeisti statuso:", err);
       alert("Nepavyko pakeisti statuso");
     }
   };
 
-  // Jei dar kraunasi – rodome pranešimą
+
   if (loading)
     return (
       <p className="mt-10 text-center text-white">Kraunamos rezervacijos...</p>
     );
 
-  // UI dalis – lentelė su rezervacijomis
   return (
     <div className="min-h-screen bg-gray-900 p-6 text-white">
       <h1 className="mb-6 text-2xl font-bold">📖 Visos rezervacijos</h1>
@@ -80,7 +75,6 @@ const AdminReservationsPage = () => {
                   <td className="p-3">{r.userId}</td>
                   <td className="p-3">{r.status}</td>
                   <td className="space-x-2 p-3 text-center">
-                    {/* Patvirtinimo mygtukas */}
                     <button
                       onClick={() =>
                         updateStatus(r.reservationId, "PATVIRTINTA")
@@ -89,7 +83,6 @@ const AdminReservationsPage = () => {
                     >
                       Patvirtinti
                     </button>
-                    {/* Atšaukimo mygtukas */}
                     <button
                       onClick={() => updateStatus(r.reservationId, "ATŠAUKTA")}
                       className="rounded-md bg-red-600 px-3 py-1 text-white transition hover:bg-red-700"

@@ -10,6 +10,7 @@ import lt.maksimas.library.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
@@ -43,6 +44,7 @@ public class UserController extends BaseController {
     }
 
     @GetMapping("/admin/users")
+    @PreAuthorize("hasAuthority('SCOPE_ROLE_ADMIN')")
     public ResponseEntity<ApiResponse<UserListResponseDTO>> getAllBooks() {
         List<User> users = userService.findAllUsers();
         UserListResponseDTO userListResponseDTO = UserMapper.toListResponseDto(users);
@@ -51,6 +53,7 @@ public class UserController extends BaseController {
     }
 
     @DeleteMapping("/admin/users/{userId}")
+    @PreAuthorize("hasAuthority('SCOPE_ROLE_ADMIN')")
     public ResponseEntity<String> deleteUser(@PathVariable long userId) {
 
         userService.findUserById(userId).orElseThrow(() -> new ApiErrorException("User not found", HttpStatus.NOT_FOUND));

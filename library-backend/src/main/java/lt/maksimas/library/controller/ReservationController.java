@@ -16,6 +16,7 @@ import lt.maksimas.library.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.web.bind.annotation.*;
 
@@ -58,6 +59,7 @@ public class ReservationController extends BaseController {
     }
 
     @PutMapping("/admin/reservations/{id}/status")
+    @PreAuthorize("hasAuthority('SCOPE_ROLE_ADMIN')")
     public ResponseEntity<ApiResponse<ReservationResponseDTO>> updateReservationStatus(
             @PathVariable Long id,
             @RequestParam ReservationStatus status) {
@@ -66,6 +68,7 @@ public class ReservationController extends BaseController {
     }
 
     @GetMapping("/admin/reservations")
+    @PreAuthorize("hasAuthority('SCOPE_ROLE_ADMIN')")
     public ResponseEntity<?> getAllReservationsForAdmin() {
         List<Reservation> reservations = reservationService.getAll();
         List<ReservationResponseDTO> response = ReservationMapper.reservationResponseDTOList(reservations);

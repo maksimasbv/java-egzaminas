@@ -24,16 +24,7 @@ public class BookController extends BaseController {
     }
 
     @PostMapping("/admin/books")
-//    //@PreAuthorize("hasAuthority('SCOPE_ROLE_CLIENT')")
-//    public ResponseEntity<?> addBook(@Valid @RequestBody BookRequestDTO bookRequestDTO) {
-//        if (bookService.bookExistsByTitle(bookRequestDTO.title())) {
-//            return badRequest(null, "Book already exists with such title");
-//        }
-//
-//        Book book = BookMapper.toEntity(bookRequestDTO);
-//        BookResponseDTO responseDTO = BookMapper.toDTO(bookService.addBook(book));
-//        return created(responseDTO, "Book created successfully.");
-//    }
+    @PreAuthorize("hasAuthority('SCOPE_ROLE_ADMIN')")
     public ResponseEntity<?> addBook(@Valid @RequestBody BookRequestDTO bookRequestDTO) {
         if (bookService.bookExistsByTitle(bookRequestDTO.title())) {
             return badRequest(null, "Book already exists with such title");
@@ -65,6 +56,7 @@ public class BookController extends BaseController {
 
 
     @DeleteMapping("/admin/books/{bookId}")
+    @PreAuthorize("hasAuthority('SCOPE_ROLE_ADMIN')")
     public ResponseEntity<ApiResponse<Void>> deleteBook(@PathVariable long bookId) {
         bookService.deleteBook(bookId);
 
@@ -72,10 +64,8 @@ public class BookController extends BaseController {
     }
 
     @PutMapping("/admin/books/{bookId}")
-    //@PreAuthorize("hasAnyAuthority('SCOPE_ROLE_CLIENT')")
+    @PreAuthorize("hasAuthority('SCOPE_ROLE_ADMIN')")
     public ResponseEntity<ApiResponse<BookResponseDTO>> bookUpdate(@PathVariable long bookId, @Valid @RequestBody BookRequestDTO bookRequestDTO) {
-        // excursionService.updateExcursion(excursionId, excursionRequestDTO);
-
         Book updatedBook = bookService.updateBook(bookId, bookRequestDTO);
         BookResponseDTO bookResponseDTO = BookMapper.toDTO(updatedBook);
 

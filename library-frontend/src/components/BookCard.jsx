@@ -1,24 +1,18 @@
-// import { useAuth } from "@/contexts/AuthProvider";
-// //import { api } from "@/utils/api";
-// import { NavLink } from "react-router";
-
-import { useAuth } from "@/contexts/AuthProvider";
 import { useCheckUserRole } from "@/hooks/useCheckRoles";
 import { useEffect, useState } from "react";
 import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
 import { Link, NavLink } from "react-router";
 
 const BookCard = ({ book }) => {
-  const canViewDetails = useCheckUserRole(); // ar vartotojas ROLE_USER
+  const canViewDetails = useCheckUserRole();
   const [isFavorite, setIsFavorite] = useState(false);
 
-  // Inicializuojam iš localStorage
+
   useEffect(() => {
     const favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
     setIsFavorite(favorites.some((f) => f.bookId === book.bookId));
   }, [book.bookId]);
 
-  // Perjungiam mėgstamą knygą
   const toggleFavorite = () => {
     const favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
     let updated;
@@ -34,7 +28,7 @@ const BookCard = ({ book }) => {
     localStorage.setItem("favorites", JSON.stringify(updated));
   };
 
-  // Kortelės turinys
+
   const cardContent = (
     <div className="relative rounded-lg bg-white p-4 shadow transition hover:shadow-md">
       {/* Širdutė rodoma tik ROLE_USER */}
@@ -71,14 +65,13 @@ const BookCard = ({ book }) => {
           Autorius: <span className="font-medium">{book.author}</span>
         </p>
         <p>
-          Publikacijos metai:{" "}
-          <span className="font-medium">{book.publishedYear}</span>
+          Puslapių skaičius:{" "}
+          <span className="font-medium">{book.pages}</span>
         </p>
       </div>
     </div>
   );
 
-  // Jei ROLE_USER → leidžiam spausti į detales
   if (canViewDetails) {
     return (
       <Link to={`/books/${book.bookId}`} className="block">
@@ -87,7 +80,6 @@ const BookCard = ({ book }) => {
     );
   }
 
-  // Jei ne ROLE_USER → tik kortelė, be nuorodos
   return (
     <div
       className="block cursor-not-allowed opacity-80"

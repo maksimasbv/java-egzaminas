@@ -26,20 +26,20 @@ public class Book {
     private String coverUrl;
     private String author;
     private String isbn;
-    private long publishedYear;
+    private long pages;
 
     @ManyToOne
     @JoinColumn(name = "genre_id", referencedColumnName = "genreId")
     private Genre genre;
     private String description;
 
-    public Book(long bookId, String coverUrl, String title, String author, String isbn, long publishedYear, Genre genre, String description) {
+    public Book(long bookId, String coverUrl, String title, String author, String isbn, long pages, Genre genre, String description) {
         this.bookId = bookId;
         this.title = title;
         this.coverUrl = coverUrl;
         this.author = author;
         this.isbn = isbn;
-        this.publishedYear = publishedYear;
+        this.pages = pages;
         this.genre = genre;
         this.description = description;
     }

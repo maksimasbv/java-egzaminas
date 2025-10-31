@@ -13,12 +13,12 @@ const BooksList = () => {
   } = useApiResource("admin/books");
   const { getAll: getGenres } = useApiResource("admin/genres");
 
-  // State kintamieji
-  const [books, setBooks] = useState([]); // knygų sąrašas
-  const [genres, setGenres] = useState([]); // žanrų sąrašas
-  const [query, setQuery] = useState(""); // paieškos tekstas
-  const [selectedGenre, setSelectedGenre] = useState(""); // pasirinktas žanras
-  const [searchBy, setSearchBy] = useState("title"); // paieškos tipas: pavadinimas/autorius
+ 
+  const [books, setBooks] = useState([]);
+  const [genres, setGenres] = useState([]); 
+  const [query, setQuery] = useState("");
+  const [selectedGenre, setSelectedGenre] = useState("");
+  const [searchBy, setSearchBy] = useState("title");
 
   // Užkraunam knygas ir žanrus kai komponentas užsikrauna
   useEffect(() => {
